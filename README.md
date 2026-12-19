@@ -9,7 +9,7 @@
   />
 </a>
 
-**SAP Solution Architect** at Netze BW GmbH, part of EnBW AG.
+**SAP Solution Architect and Lead Developer** at Netze BW GmbH, part of EnBW AG.
 
 I design and build side-by-side extensions with CAP, RAP and Fiori on SAP BTP, with a focus on Clean Core, API-first integration and event-driven architecture. In my own time I write open source developer tools, mostly in Rust, TypeScript and Swift. All of it runs on freshly brewed coffee ☕
 
