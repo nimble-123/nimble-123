@@ -11,7 +11,9 @@
 
 **SAP Solution Architect and Lead Developer** at Netze BW GmbH, part of EnBW AG.
 
-I design and build side-by-side extensions with CAP, RAP and Fiori on SAP BTP, with a focus on Clean Core, API-first integration and event-driven architecture. In my own time I write open source developer tools, mostly in Rust, TypeScript and Swift. All of it runs on freshly brewed coffee ☕
+I design clean core architectures on SAP S/4HANA and BTP and build extensions with CAP, RAP and Fiori. API-first by design, agent-first in delivery: I build with AI agents and shape codebases, tests and evals so that quality holds when agents write the code.
+
+In my own time I build open source developer tools, mostly in Rust, TypeScript and Swift. All of it runs on freshly brewed coffee ☕
 
 [Website](https://www.nilslutz.de) · [LinkedIn](https://www.linkedin.com/in/nlsltz/) · [SAP Community](https://community.sap.com/t5/user/viewprofilepage/user-id/73) · [Twitter](https://twitter.com/nimble__)
 
@@ -31,8 +33,9 @@ I design and build side-by-side extensions with CAP, RAP and Fiori on SAP BTP, w
 
 ## What I work with
 
-- **SAP:** ABAP, RAP, CAP, CDS, BTP, Fiori, UI5
+- **SAP:** ABAP, RAP, CAP, CDS, S/4HANA, BTP, Fiori, UI5
 - **Architecture:** Solution architecture, Clean Core, event-driven architecture, Docs as Code
+- **Agentic development:** Claude Code, Codex, evals
 - **Languages:** TypeScript, Rust, Swift, ABAP
 - **Web and tooling:** React, Next.js, Node.js, Docker, GitHub Actions
 
