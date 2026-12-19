@@ -32,4 +32,7 @@ In my own time I build open source developer tools, mostly in Rust, TypeScript a
 
 ## Some GitHub metrics
 
-![Metrics](https://raw.githubusercontent.com/nimble-123/nimble-123/refs/heads/main/github-metrics.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="stats-dark.svg">
+  <img src="stats-light.svg" width="800" alt="Contributions, commits, pull requests, issues and languages of the last 12 months">
+</picture>
