@@ -19,27 +19,40 @@ THEMES = {  # text, muted text, bars, border
 OTHER = "#8b949e"
 
 
-def query(token, text, **variables):
+def call(token, path, body=None):
     request = urllib.request.Request(
-        "https://api.github.com/graphql",
-        json.dumps({"query": text, "variables": {"login": LOGIN, **variables}}).encode(),
-        {"Authorization": f"bearer {os.environ[token]}"},
+        f"https://api.github.com/{path}", body, {"Authorization": f"bearer {os.environ[token]}"}
     )
     with urllib.request.urlopen(request, timeout=60) as response:
-        result = json.load(response)
+        return json.load(response)
+
+
+def query(token, text, **variables):
+    body = json.dumps({"query": text, "variables": {"login": LOGIN, **variables}}).encode()
+    result = call(token, "graphql", body)
     if result.get("errors"):
         raise SystemExit(f"GitHub API: {[e['message'] for e in result['errors']]}")
     return result["data"]["user"]
 
 
+def search(kind, terms):
+    result = call("METRICS_TOKEN", f"search/{kind}?per_page=1&q=author:{LOGIN}+{terms}")
+    if result["incomplete_results"]:
+        raise SystemExit(f"GitHub search: incomplete results for {terms}")
+    return result["total_count"]
+
+
 def fetch():
+    since = (datetime.now(timezone.utc) - timedelta(days=365)).isoformat()
     calendar = query("GITHUB_TOKEN", """query($login: String!) { user(login: $login) {
         contributionsCollection { contributionCalendar { totalContributions
           weeks { contributionDays { contributionCount } } } } } }""")
     calendar = calendar["contributionsCollection"]["contributionCalendar"]
-    own = query("METRICS_TOKEN", """query($login: String!) { user(login: $login) {
-        contributionsCollection { totalCommitContributions totalPullRequestContributions
-          totalIssueContributions } } }""")["contributionsCollection"]
+    own = [
+        (search("commits", f"author-date:>={since[:10]}"), "commits"),
+        (search("issues", f"type:pr+created:>={since[:10]}"), "pull requests"),
+        (search("issues", f"type:issue+created:>={since[:10]}"), "issues"),
+    ]
     repos, cursor = [], None
     while True:
         page = query("METRICS_TOKEN", """query($login: String!, $cursor: String) { user(login: $login) {
@@ -49,17 +62,16 @@ def fetch():
                 edges { size node { name color } } } } } } }""", cursor=cursor)["repositories"]
         repos += page["nodes"]
         if not page["pageInfo"]["hasNextPage"]:
-            return calendar, own, repos
+            return calendar, own, repos, since
         cursor = page["pageInfo"]["endCursor"]
 
 
-def layout(calendar, own, repos):
+def layout(calendar, own, repos, since):
     weeks = [[d["contributionCount"] for d in w["contributionDays"]] for w in calendar["weeks"]]
     longest = streak = 0
     for count in sum(weeks, []):
         streak = streak + 1 if count else 0
         longest = max(longest, streak)
-    since = (datetime.now(timezone.utc) - timedelta(days=365)).isoformat()
     sizes, colors = Counter(), {}
     for repo in repos:
         if (repo["pushedAt"] or "") >= since:
@@ -79,9 +91,7 @@ def layout(calendar, own, repos):
         ],
         "weeks": [sum(week) for week in weeks],
         "own": [
-            (own["totalCommitContributions"], "commits"),
-            (own["totalPullRequestContributions"], "pull requests"),
-            (own["totalIssueContributions"], "issues"),
+            *own,
             (len(repos) - private, "public repositories"),
             (private, "private repositories"),
         ],
