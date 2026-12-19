@@ -1,14 +1,5 @@
 # Hi, I'm Nils 👋
 
-<a href="https://app.daily.dev/nimble">
-  <img
-    src="https://raw.githubusercontent.com/nimble-123/nimble-123/refs/heads/main/devcard.png"
-    width="256"
-    align="right"
-    alt="nimble's Dev Card"
-  />
-</a>
-
 **SAP Solution Architect and Lead Developer** at Netze BW GmbH, part of EnBW AG.
 
 I design clean core architectures on SAP S/4HANA and BTP and build extensions with CAP, RAP and Fiori. API-first by design, agent-first in delivery: I build with AI agents and shape codebases, tests and evals so that quality holds when agents write the code.
