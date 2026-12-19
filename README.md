@@ -31,12 +31,10 @@ I design and build side-by-side extensions with CAP, RAP and Fiori on SAP BTP, w
 
 ## What I work with
 
-| | |
-| --- | --- |
-| **SAP** | ABAP, RAP, CAP, CDS, BTP, Fiori, UI5 |
-| **Architecture** | Solution architecture, Clean Core, event-driven architecture, Docs as Code |
-| **Languages** | TypeScript, Rust, Swift, ABAP |
-| **Web and tooling** | React, Next.js, Node.js, Docker, GitHub Actions |
+- **SAP:** ABAP, RAP, CAP, CDS, BTP, Fiori, UI5
+- **Architecture:** Solution architecture, Clean Core, event-driven architecture, Docs as Code
+- **Languages:** TypeScript, Rust, Swift, ABAP
+- **Web and tooling:** React, Next.js, Node.js, Docker, GitHub Actions
 
 ## Some GitHub metrics
 
