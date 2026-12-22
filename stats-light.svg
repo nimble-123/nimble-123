@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="352" viewBox="0 0 800 352" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">
 <rect x=".5" y=".5" width="799" height="351" rx="6" fill="none" stroke="#d1d9e0"/>
 <text x="24.0" y="32" font-size="13" fill="#1f2328" font-weight="600">Last 12 months, including private and work</text>
-<text x="24.0" y="68" font-size="26" fill="#1f2328" font-weight="600">4,261</text>
+<text x="24.0" y="68" font-size="26" fill="#1f2328" font-weight="600">4,290</text>
 <text x="24.0" y="88" font-size="13" fill="#59636e">contributions</text>
-<text x="214.0" y="68" font-size="26" fill="#1f2328" font-weight="600">98</text>
+<text x="214.0" y="68" font-size="26" fill="#1f2328" font-weight="600">100</text>
 <text x="214.0" y="88" font-size="13" fill="#59636e">active days</text>
 <text x="404.0" y="68" font-size="26" fill="#1f2328" font-weight="600">18</text>
 <text x="404.0" y="88" font-size="13" fill="#59636e">longest streak (days)</text>
@@ -59,7 +59,7 @@
 <rect x="719.2" y="137.4" width="11.2" height="28.6" rx="1.5" fill="#0969da"/>
 <rect x="733.4" y="164.0" width="11.2" height="2.0" rx="1.5" fill="#0969da"/>
 <rect x="747.6" y="106.0" width="11.2" height="60.0" rx="1.5" fill="#0969da"/>
-<rect x="761.8" y="164.0" width="11.2" height="2.0" rx="1.5" fill="#0969da"/>
+<rect x="761.8" y="163.4" width="11.2" height="2.6" rx="1.5" fill="#0969da"/>
 <text x="24.0" y="184" font-size="12" fill="#59636e">Contributions per week</text>
 <line x1="24" x2="776" y1="202" y2="202" stroke="#d1d9e0"/>
 <text x="24.0" y="228" font-size="13" fill="#1f2328" font-weight="600">Personal and open source</text>
